@@ -43,8 +43,11 @@ export function renderPart(part: Part, lang: ReplyLang, ctx: Ctx): string {
   return fn ? fn(p, ctx) : part.k;
 }
 
+/** Sentences start with a capital letter ("kal hospital…" → "Kal hospital…"); other scripts are unchanged. */
+const capitalize = (x: string) => x.replace(/^[a-z]/, (c) => c.toUpperCase());
+
 export function render(parts: Part[], lang: ReplyLang, ctx: Ctx): string {
-  return parts.map((p) => renderPart(p, lang, ctx)).join(" ");
+  return parts.map((p) => capitalize(renderPart(p, lang, ctx))).join(" ");
 }
 
 /** The UI language used for chrome when replies are in Hinglish. */

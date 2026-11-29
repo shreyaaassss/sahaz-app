@@ -213,6 +213,12 @@ export function useSahaz(settings: Settings, profile: Profile, autoStart: boolea
   // Speak every new Sahaz message (and re-speak after a language switch).
   useEffect(() => {
     if (!started) return;
+    // During the 1-second provider check, stay quiet: the full plan is spoken a moment later,
+    // and starting a sentence now would only get cut off (it is still shown on screen).
+    if (state.phase === "planning") {
+      cancelSpeech();
+      return;
+    }
     // Speech synthesis is the external system being synchronised here.
      
     speakState(state);

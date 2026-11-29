@@ -189,9 +189,17 @@ export function SahazApp({ data, autoStart, intent }: { data: AppData; autoStart
       <main id="main" tabIndex={-1} className="flex-1 space-y-4 px-4 pb-6 pt-3 outline-none">
         {s.banners.length > 0 && (
           <div className="space-y-2">
-            {s.banners.map((b) => (
-              <BannerRow key={b.id} b={b} lang={lang} onDismiss={() => s.dismissBanner(b.id)} />
-            ))}
+            {/* Speaking and listening can both fall back for the same language: show each message once. */}
+            {s.banners
+              .filter((b, i, all) => all.findIndex((x) => x.kind === b.kind && JSON.stringify(x.vars) === JSON.stringify(b.vars)) === i)
+              .map((b) => (
+                <BannerRow
+                  key={b.id}
+                  b={b}
+                  lang={lang}
+                  onDismiss={() => s.banners.filter((x) => x.kind === b.kind && JSON.stringify(x.vars) === JSON.stringify(b.vars)).forEach((x) => s.dismissBanner(x.id))}
+                />
+              ))}
           </div>
         )}
 
