@@ -22,6 +22,7 @@ Use **Chrome** (desktop or Android) for voice. Other browsers fall back to text 
 | `/welcome` | First run: language → disability needs → name and caregiver |
 | `/home` | Dashboard: talk to Sahaz, services, upcoming trip, barrier reports, Medical ID |
 | `/report` | Report an accessibility barrier (place, type, photo) |
+| `/delivery/medicine`, `/delivery/groceries` | Demo medicine and grocery orders |
 | `/help`, `/accessibility`, `/privacy` | Help and FAQ with keyboard shortcuts, accessibility statement, privacy |
 | `/assistant` | The Sahaz bot (voice, text, symbol board) |
 | `/trips` | Booked demo trips: share with caregiver, cancel |
@@ -37,6 +38,10 @@ Every app page has an **Emergency** button (call caregiver, call 112, share loca
 **Accessibility** button (language, text size, high contrast, easy-to-read font, reduce motion, underline links).
 
 Live: https://sahaz-app.vercel.app
+
+**Every service is a demo.** Real providers are not connected: each booking says so and shows demo
+contacts (driver, vehicle, station desk, hospital attendant, store delivery partner). All demo phone
+numbers use the invalid `+91 00000 …` range so they can never reach a real person.
 
 ## How it works
 

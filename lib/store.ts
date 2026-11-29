@@ -51,7 +51,18 @@ export type Trip = {
   status: "active" | "cancelled";
 };
 
-export type AppData = { onboarded: boolean; profile: Profile; settings: Settings; trips: Trip[]; reports: Report[] };
+/** Demo medicine / grocery order. Nothing is really ordered. */
+export type Order = {
+  id: string;
+  at: number;
+  kind: "medicine" | "groceries";
+  items: string;
+  address: string;
+  slot: "todayEvening" | "tomorrowMorning";
+  status: "active" | "cancelled";
+};
+
+export type AppData = { onboarded: boolean; profile: Profile; settings: Settings; trips: Trip[]; reports: Report[]; orders: Order[] };
 
 export const DEFAULT_SETTINGS: Settings = {
   lang: "en",
@@ -78,6 +89,7 @@ const DEFAULT: AppData = {
   settings: DEFAULT_SETTINGS,
   trips: [],
   reports: [],
+  orders: [],
 };
 
 /** Sensible starting preferences for each need. The user can change every one of them. */
@@ -108,6 +120,7 @@ function read(): AppData {
       settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
       trips: parsed.trips ?? [],
       reports: parsed.reports ?? [],
+      orders: parsed.orders ?? [],
     };
   } catch {
     data = DEFAULT;
@@ -175,6 +188,14 @@ export const app = {
   addReport(r: Report) {
     const d = read();
     write({ ...d, reports: [r, ...d.reports] });
+  },
+  addOrder(o: Order) {
+    const d = read();
+    write({ ...d, orders: [o, ...d.orders] });
+  },
+  cancelOrder(id: string) {
+    const d = read();
+    write({ ...d, orders: d.orders.map((o) => (o.id === id ? { ...o, status: "cancelled" as const } : o)) });
   },
   reset() {
     try {

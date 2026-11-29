@@ -11,6 +11,9 @@ import { caregiverSummary } from "./Confirmation";
 import { dayLabel } from "./PlanReview";
 import { Btn, DemoLabel } from "./ui";
 import { Accessibility, Car, Copy, HandHelping, MapPin, Mic } from "lucide-react";
+import { DemoContact } from "./DemoContact";
+import { OrderCard } from "./DemoOrderView";
+import { HOSPITAL_DESKS, STATION_DESK } from "@/lib/mockData";
 
 export function TripsView({ data }: { data: AppData }) {
   const lang = data.settings.lang;
@@ -28,8 +31,8 @@ export function TripsView({ data }: { data: AppData }) {
 
   return (
     <Shell data={data} title={t(lang, "tripsTitle")}>
-      <DemoLabel text={ui(lang, "demoLabel")} />
-      {data.trips.length === 0 ? (
+      <DemoLabel text={t(lang, "demoServicesNote")} />
+      {data.trips.length === 0 && data.orders.length > 0 ? null : data.trips.length === 0 ? (
         <div className="space-y-4 rounded-3xl border-2 border-dashed border-line p-6 text-center">
           <p className="text-lg">{t(lang, "noTrips")}</p>
           <Link href="/assistant?go=hospital" className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-brand px-5 font-bold text-white">
@@ -64,6 +67,15 @@ export function TripsView({ data }: { data: AppData }) {
                   ))}
                 </ul>
                 {active && (
+                  <>
+                    <DemoContact lang={lang} role={ui(lang, "driver")} name={`${trip.plan.cab.driver} · ${trip.plan.cab.vehicle}`} phone={trip.plan.cab.phone} />
+                    <DemoContact lang={lang} role={t(lang, "stationDesk")} name={trip.plan.pickup.name} phone={STATION_DESK.phone} />
+                    {trip.plan.assistance && HOSPITAL_DESKS[trip.plan.hospital] && (
+                      <DemoContact lang={lang} role={t(lang, "hospitalDesk")} name={HOSPITAL_DESKS[trip.plan.hospital].attendant} phone={HOSPITAL_DESKS[trip.plan.hospital].phone} />
+                    )}
+                  </>
+                )}
+                {active && (
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     <Btn onClick={() => share(trip.id, summary)}><Copy className="h-5 w-5" aria-hidden="true" /> {ui(lang, "shareCaregiver")}</Btn>
                     <Btn variant="danger" onClick={() => app.cancelTrip(trip.id)}>{ui(lang, "cancelAll")}</Btn>
@@ -76,6 +88,18 @@ export function TripsView({ data }: { data: AppData }) {
             );
           })}
         </ul>
+      )}
+      {data.orders.length > 0 && (
+        <section aria-labelledby="orders-h" className="space-y-3">
+          <h2 id="orders-h" className="text-2xl font-bold">{t(lang, "myOrders")}</h2>
+          <ul className="space-y-3">
+            {data.orders.map((o) => (
+              <li key={o.id}>
+                <OrderCard order={o} data={data} onCancel={() => app.cancelOrder(o.id)} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </Shell>
   );

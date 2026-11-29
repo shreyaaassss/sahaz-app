@@ -12,6 +12,7 @@ import { PlanReview } from "./PlanReview";
 import { SettingsSheet } from "./SettingsSheet";
 import { Logo } from "./Brand";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { AppData } from "@/lib/store";
 import { t } from "@/lib/i18n/app";
 import { Btn } from "./ui";
@@ -69,6 +70,7 @@ export function SahazApp({ data, autoStart, intent }: { data: AppData; autoStart
   const s = useSahaz(settings, data.profile, autoStart);
   const { state } = s;
   const simple = settings.simpleMode;
+  const router = useRouter();
   const lang = settings.lang;
   const u = (k: Parameters<typeof ui>[1], vars?: Record<string, string>) => ui(lang, k, vars);
   const [text, setText] = useState("");
@@ -210,7 +212,7 @@ export function SahazApp({ data, autoStart, intent }: { data: AppData; autoStart
           state.options.length > 0 && (
             <div role="group" aria-label={u("options")} className="grid gap-2">
               {state.options.map((o) => (
-                <Btn key={o.id} className="w-full justify-between py-3 text-left text-lg" onClick={() => s.choose(o)}>
+                <Btn key={o.id} className="w-full justify-between py-3 text-left text-lg" onClick={() => ("go" in o.payload ? router.push(o.payload.go) : s.choose(o))}>
                   <span>{renderPart(o.label, s.replyLang, s.ctx)}</span>
                   <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
                 </Btn>

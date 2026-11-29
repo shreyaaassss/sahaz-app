@@ -14,7 +14,7 @@ export const SAY_KEYS = [
   "helpOffer", "calling", "langSwitched", "speechFallback",
   "opt.cabToHospital", "opt.medicine", "opt.help", "opt.wheelchairYes", "opt.wheelchairNo",
   "opt.today", "opt.tomorrow", "opt.assistYes", "opt.assistNo", "opt.changeHospital", "opt.changeTime",
-  "opt.changePickup", "opt.laterTime", "opt.otherPickup", "opt.cancel", "opt.callCaregiver", "opt.back", "opt.newRequest",
+  "opt.changePickup", "opt.laterTime", "opt.otherPickup", "opt.cancel", "opt.callCaregiver", "opt.back", "opt.newRequest", "opt.demoOrder",
 ] as const;
 export type SayKey = (typeof SAY_KEYS)[number];
 

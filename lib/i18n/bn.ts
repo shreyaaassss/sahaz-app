@@ -48,7 +48,7 @@ export const bn: Dict = {
     sorryReask: () => "দুঃখিত, ঠিক করে নিই।",
     nothingToConfirm: () => "এখনও নিশ্চিত করার কিছু নেই।",
     changeWhatEarly: () => "অবশ্যই।",
-    serviceNotAvailable: (p) => `${words.svc[p.svc as "medicine"]} এই ডেমোতে এখনও নেই।`,
+    serviceNotAvailable: (p) => `আসল ${words.svc[p.svc as "medicine"]} এখন নেই। আপনি ডেমো অর্ডার দিতে পারেন।`,
     homeNotAvailable: () => "বাড়ি যাওয়ার যাত্রা এই ডেমোতে এখনও নেই।",
     pickupNotAccessible: (p) => `${p.name}-এ শুধু সিঁড়ি আছে, তাই আমি সেটা বেছে নেব না।`,
     noCab: (p) => `${p.time ? t(p.time) + "টায় " : ""}কোনো র‍্যাম্প ক্যাব খালি নেই। র‍্যাম্প ছাড়া ক্যাব আমি বুক করব না। পরের সময় বা অন্য পিকআপ দেখব?`,
@@ -73,6 +73,7 @@ export const bn: Dict = {
     "opt.cancel": () => "বাতিল",
     "opt.callCaregiver": (_p, c) => `${c.caregiver}-কে ফোন`,
     "opt.back": () => "ফিরে যান",
+    "opt.demoOrder": () => "ডেমো অর্ডার দিন",
     "opt.newRequest": () => "নতুন অনুরোধ",
   },
   ui: {

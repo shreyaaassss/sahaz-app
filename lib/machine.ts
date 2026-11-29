@@ -41,7 +41,9 @@ export type OptionPayload =
   | { edit: Field }
   | { newRequest: true }
   | { helpCall: true }
-  | { back: true };
+  | { back: true }
+  /** Leave the conversation for a demo service page (medicine / groceries). */
+  | { go: string };
 
 export type Option = { id: string; label: Part; payload: OptionPayload };
 
@@ -259,7 +261,10 @@ function advance(s: State, intro: Part[], changed: (keyof Extraction)[]): State 
   if (state.slots.service === "medicine" || state.slots.service === "groceries") {
     const svc = state.slots.service;
     state = { ...state, slots: { ...state.slots, service: null } };
-    return say({ ...state, phase: "filling" }, [...intro, { k: "serviceNotAvailable", p: { svc } }, { k: "ask.service" }], "service");
+    return say({ ...state, phase: "filling" }, [...intro, { k: "serviceNotAvailable", p: { svc } }], "service", [
+      opt(`go-${svc}`, { k: "opt.demoOrder" }, { go: `/delivery/${svc}` }),
+      opt("svc-cab", { k: "opt.cabToHospital" }, { slots: { service: "cab", destination: "hospital" } }),
+    ]);
   }
   if (state.slots.service === "help") {
     state = { ...state, slots: { ...state.slots, service: null } };
@@ -456,6 +461,7 @@ export function reducer(state: State, ev: Event): State {
       if ("newRequest" in p) return { ...initialState(s.replyLang, s.now, s.settings), turns: 0, utterance: s.utterance + 1, parts: [{ k: "greetShort" }] };
       if ("helpCall" in p) return say(s, [{ k: "calling" }], null, [opt("help-back", { k: "opt.back" }, { back: true })]);
       if ("back" in p) return closeHelp(s);
+      if ("go" in p) return state; // navigation is handled by the UI
       return s;
     }
 

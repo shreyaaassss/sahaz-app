@@ -19,8 +19,8 @@ export function HomeView({ data }: { data: AppData }) {
   const services: Service[] = [
     { href: "/assistant?go=hospital", Icon: Hospital, title: t(lang, "svcHospital"), desc: t(lang, "svcHospitalX") },
     { href: "/assistant?go=cab", Icon: Car, title: t(lang, "svcCab"), desc: t(lang, "svcCabX") },
-    { Icon: Pill, title: t(lang, "svcMedicine"), desc: t(lang, "soon") },
-    { Icon: ShoppingBasket, title: t(lang, "svcGroceries"), desc: t(lang, "soon") },
+    { href: "/delivery/medicine", Icon: Pill, title: t(lang, "svcMedicine"), desc: t(lang, "medHint") },
+    { href: "/delivery/groceries", Icon: ShoppingBasket, title: t(lang, "svcGroceries"), desc: t(lang, "groHint") },
   ];
 
   return (
@@ -32,6 +32,8 @@ export function HomeView({ data }: { data: AppData }) {
         </h1>
         <p className="mt-1 text-lg text-muted">{t(lang, "homeSub")}</p>
       </section>
+
+      <p role="note" className="rounded-2xl border border-accent bg-accent-soft px-3 py-2 text-sm font-semibold">{t(lang, "demoServicesNote")}</p>
 
       <Link href="/assistant" className="group flex items-center gap-4 rounded-3xl bg-brand p-5 text-white shadow-lg transition-colors hover:bg-brand-dark">
         <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white/15 ring-4 ring-white/10">
@@ -68,11 +70,14 @@ export function HomeView({ data }: { data: AppData }) {
             <li key={title}>
               {href ? (
                 <Link href={href} className="flex h-full min-h-36 flex-col gap-2 rounded-3xl border-2 border-line bg-card p-4 hover:border-brand hover:shadow-sm">
-                  <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                    <Icon className="h-6 w-6" />
+                  <span className="flex items-start justify-between gap-2">
+                    <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-bold">{t(lang, "demoBadge")}</span>
                   </span>
                   <span className="text-lg font-bold leading-tight">{title}</span>
-                  <span className="text-sm text-muted">{desc}</span>
+                  <span className="line-clamp-2 text-sm text-muted">{desc}</span>
                 </Link>
               ) : (
                 <div aria-disabled="true" className="flex h-full min-h-36 flex-col gap-2 rounded-3xl border-2 border-dashed border-line p-4">

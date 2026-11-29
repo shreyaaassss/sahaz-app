@@ -48,7 +48,7 @@ export const kn: Dict = {
     sorryReask: () => "ಕ್ಷಮಿಸಿ, ಸರಿಪಡಿಸೋಣ.",
     nothingToConfirm: () => "ಇನ್ನೂ ದೃಢೀಕರಿಸಲು ಏನೂ ಇಲ್ಲ.",
     changeWhatEarly: () => "ಖಂಡಿತ.",
-    serviceNotAvailable: (p) => `${words.svc[p.svc as "medicine"]} ಈ ಡೆಮೊದಲ್ಲಿ ಇನ್ನೂ ಇಲ್ಲ.`,
+    serviceNotAvailable: (p) => `ನಿಜವಾದ ${words.svc[p.svc as "medicine"]} ಈಗ ಲಭ್ಯವಿಲ್ಲ. ನೀವು ಡೆಮೊ ಆರ್ಡರ್ ಮಾಡಬಹುದು.`,
     homeNotAvailable: () => "ಮನೆಗೆ ಪ್ರಯಾಣ ಈ ಡೆಮೊದಲ್ಲಿ ಇನ್ನೂ ಇಲ್ಲ.",
     pickupNotAccessible: (p) => `${p.name} ನಲ್ಲಿ ಮೆಟ್ಟಿಲುಗಳು ಮಾತ್ರ ಇವೆ, ಅದಕ್ಕೆ ಅದನ್ನು ಆಯ್ಕೆ ಮಾಡುವುದಿಲ್ಲ.`,
     noCab: (p) => `${p.time ? t(p.time) + " ಗಂಟೆಗೆ " : ""}ಯಾವುದೇ ರ್ಯಾಂಪ್ ಕ್ಯಾಬ್ ಲಭ್ಯವಿಲ್ಲ. ರ್ಯಾಂಪ್ ಇಲ್ಲದ ಕ್ಯಾಬ್ ಬುಕ್ ಮಾಡುವುದಿಲ್ಲ. ನಂತರದ ಸಮಯ ಅಥವಾ ಬೇರೆ ಪಿಕಪ್ ನೋಡೋಣವೇ?`,
@@ -73,6 +73,7 @@ export const kn: Dict = {
     "opt.cancel": () => "ರದ್ದು",
     "opt.callCaregiver": (_p, c) => `${c.caregiver} ಅವರಿಗೆ ಕರೆ`,
     "opt.back": () => "ಹಿಂದೆ",
+    "opt.demoOrder": () => "ಡೆಮೊ ಆರ್ಡರ್ ಮಾಡಿ",
     "opt.newRequest": () => "ಹೊಸ ವಿನಂತಿ",
   },
   ui: {

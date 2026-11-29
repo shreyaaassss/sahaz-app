@@ -11,6 +11,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { AppEffects } from "@/components/AppShell";
+import { SkipLink } from "@/components/SkipLink";
 
 // Noto Sans for all 8 scripts (PRD §10). Indic faces are not preloaded; they load on first use.
 const latin = Noto_Sans({ variable: "--f-latin", subsets: ["latin"], weight: "variable" });
@@ -43,13 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${fonts} h-full antialiased`}>
       <body className="min-h-full bg-paper text-ink">
-        {/* First focusable element on every page (WCAG 2.4.1 Bypass Blocks). */}
-        <a
-          href="#main"
-          className="sr-only z-[100] rounded-xl bg-brand px-4 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
-        >
-          Skip to main content
-        </a>
+        <SkipLink />
         <AppEffects />
         {children}
       </body>

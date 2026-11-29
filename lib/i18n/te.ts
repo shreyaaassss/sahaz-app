@@ -48,7 +48,7 @@ export const te: Dict = {
     sorryReask: () => "క్షమించండి, సరిచేద్దాం.",
     nothingToConfirm: () => "ఇంకా నిర్ధారించడానికి ఏమీ లేదు.",
     changeWhatEarly: () => "తప్పకుండా.",
-    serviceNotAvailable: (p) => `${words.svc[p.svc as "medicine"]} ఈ డెమోలో ఇంకా లేదు.`,
+    serviceNotAvailable: (p) => `నిజమైన ${words.svc[p.svc as "medicine"]} ఇప్పుడు లేదు. మీరు డెమో ఆర్డర్ చేయవచ్చు.`,
     homeNotAvailable: () => "ఇంటికి ప్రయాణం ఈ డెమోలో ఇంకా లేదు.",
     pickupNotAccessible: (p) => `${p.name} వద్ద మెట్లు మాత్రమే ఉన్నాయి, అందుకే దాన్ని ఎంచుకోను.`,
     noCab: (p) => `${p.time ? t(p.time) + " గంటలకు " : ""}ర్యాంప్ క్యాబ్ ఏదీ అందుబాటులో లేదు. ర్యాంప్ లేని క్యాబ్‌ను బుక్ చేయను. తర్వాతి సమయం లేదా వేరే పికప్ చూద్దామా?`,
@@ -73,6 +73,7 @@ export const te: Dict = {
     "opt.cancel": () => "రద్దు",
     "opt.callCaregiver": (_p, c) => `${c.caregiver}కి కాల్`,
     "opt.back": () => "వెనక్కి",
+    "opt.demoOrder": () => "డెమో ఆర్డర్ చేయి",
     "opt.newRequest": () => "కొత్త అభ్యర్థన",
   },
   ui: {

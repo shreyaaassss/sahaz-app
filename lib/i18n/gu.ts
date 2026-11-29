@@ -48,7 +48,7 @@ export const gu: Dict = {
     sorryReask: () => "માફ કરશો, સુધારીએ.",
     nothingToConfirm: () => "હજી કન્ફર્મ કરવા જેવું કંઈ નથી.",
     changeWhatEarly: () => "ચોક્કસ.",
-    serviceNotAvailable: (p) => `${words.svc[p.svc as "medicine"]} હજી આ ડેમોમાં નથી.`,
+    serviceNotAvailable: (p) => `સાચી ${words.svc[p.svc as "medicine"]} હાલ ઉપલબ્ધ નથી. તમે ડેમો ઓર્ડર કરી શકો.`,
     homeNotAvailable: () => "ઘરે જવાની મુસાફરી હજી આ ડેમોમાં નથી.",
     pickupNotAccessible: (p) => `${p.name} પર ફક્ત પગથિયાં છે, તેથી હું તે નહીં પસંદ કરું.`,
     noCab: (p) => `${p.time ? t(p.time) + " વાગ્યે " : ""}કોઈ રેમ્પ કેબ ઉપલબ્ધ નથી. રેમ્પ વગરની કેબ હું બુક નહીં કરું. પછીનો સમય કે બીજું પિકઅપ જોઈએ?`,
@@ -73,6 +73,7 @@ export const gu: Dict = {
     "opt.cancel": () => "રદ કરો",
     "opt.callCaregiver": (_p, c) => `${c.caregiver}ને ફોન`,
     "opt.back": () => "પાછા",
+    "opt.demoOrder": () => "ડેમો ઓર્ડર કરો",
     "opt.newRequest": () => "નવી વિનંતી",
   },
   ui: {

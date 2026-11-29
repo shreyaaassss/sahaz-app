@@ -48,7 +48,7 @@ export const ta: Dict = {
     sorryReask: () => "மன்னிக்கவும், சரிசெய்வோம்.",
     nothingToConfirm: () => "இன்னும் உறுதிசெய்ய எதுவும் இல்லை.",
     changeWhatEarly: () => "சரி.",
-    serviceNotAvailable: (p) => `${words.svc[p.svc as "medicine"]} இந்த டெமோவில் இன்னும் இல்லை.`,
+    serviceNotAvailable: (p) => `உண்மையான ${words.svc[p.svc as "medicine"]} இப்போது இல்லை. டெமோ ஆர்டர் செய்யலாம்.`,
     homeNotAvailable: () => "வீட்டுக்குச் செல்லும் பயணம் இந்த டெமோவில் இன்னும் இல்லை.",
     pickupNotAccessible: (p) => `${p.name} இல் படிகள் மட்டுமே உள்ளன, அதனால் அதைத் தேர்வு செய்ய மாட்டேன்.`,
     noCab: (p) => `${p.time ? t(p.time) + " மணிக்கு " : ""}ராம்ப் கேப் எதுவும் கிடைக்கவில்லை. ராம்ப் இல்லாத கேப்பை பதிவு செய்ய மாட்டேன். பிந்தைய நேரம் அல்லது வேறு பிக்கப் பார்க்கலாமா?`,
@@ -73,6 +73,7 @@ export const ta: Dict = {
     "opt.cancel": () => "ரத்து",
     "opt.callCaregiver": (_p, c) => `${c.caregiver}க்கு அழை`,
     "opt.back": () => "பின்செல்",
+    "opt.demoOrder": () => "டெமோ ஆர்டர் செய்",
     "opt.newRequest": () => "புதிய கோரிக்கை",
   },
   ui: {

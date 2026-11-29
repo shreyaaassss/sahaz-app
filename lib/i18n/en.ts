@@ -48,7 +48,7 @@ export const en: Dict = {
     sorryReask: () => "Sorry. Let's fix that.",
     nothingToConfirm: () => "There's nothing to confirm yet.",
     changeWhatEarly: () => "Sure.",
-    serviceNotAvailable: (p) => `${words.svc[p.svc as "medicine"]} isn't available in this demo yet.`,
+    serviceNotAvailable: (p) => `Real ${words.svc[p.svc as "medicine"].toLowerCase()} is not available right now. You can place a demo order.`,
     homeNotAvailable: () => "Trips home aren't in this demo yet.",
     pickupNotAccessible: (p) => `${p.name} has stairs only, so I won't use it.`,
     noCab: (p) => `No accessible cab is free${p.time ? " at " + t(p.time) : ""}. I won't book a cab without a ramp. Try a later time or another pickup point?`,
@@ -73,6 +73,7 @@ export const en: Dict = {
     "opt.cancel": () => "Cancel",
     "opt.callCaregiver": (_p, c) => `Call ${c.caregiver}`,
     "opt.back": () => "Back",
+    "opt.demoOrder": () => "Place a demo order",
     "opt.newRequest": () => "New request",
   },
   ui: {
