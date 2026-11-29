@@ -1,0 +1,188 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import type { Lang } from "./schema";
+import type { Booking, Plan } from "./machine";
+
+/**
+ * App-wide data: onboarding, disability profile, preferences and demo trips.
+ * Kept in localStorage on this device only (nothing goes to a server), clearable from Profile.
+ */
+
+export const DISABILITIES = ["mobility", "vision", "hearing", "speech", "cognitive", "dexterity", "caregiver"] as const;
+export type Disability = (typeof DISABILITIES)[number];
+
+export type Settings = {
+  lang: Lang;
+  rate: number;
+  fontScale: number;
+  caregiver: string;
+  relation: string;
+  rampCabsDisabled: boolean;
+  /** Listen automatically after each question. */
+  handsFree: boolean;
+  /** Read Sahaz's replies aloud. Off by default for Deaf / hard-of-hearing users. */
+  speakReplies: boolean;
+  /** Open the symbol board first (speech difficulty). */
+  boardFirst: boolean;
+  /** Fewer elements on screen, slower speech (memory / learning difficulty). */
+  simpleMode: boolean;
+  highContrast: boolean;
+  /** Atkinson Hyperlegible: designed for low vision and dyslexia. */
+  readableFont: boolean;
+  reduceMotion: boolean;
+  underlineLinks: boolean;
+};
+
+/** Shown to responders from the Emergency sheet. Stays on this device. */
+export type MedicalId = { bloodGroup: string; conditions: string; medicines: string; allergies: string; notes: string };
+
+export const BARRIERS = ["stairs", "lift", "toilet", "parking", "signage", "other"] as const;
+export type Barrier = (typeof BARRIERS)[number];
+export type Report = { id: string; at: number; place: string; barrier: Barrier; details: string; photo?: string };
+
+export type Profile = { name: string; disabilities: Disability[]; medical: MedicalId };
+
+export type Trip = {
+  id: string;
+  at: number;
+  plan: Plan;
+  bookings: Booking[];
+  status: "active" | "cancelled";
+};
+
+export type AppData = { onboarded: boolean; profile: Profile; settings: Settings; trips: Trip[]; reports: Report[] };
+
+export const DEFAULT_SETTINGS: Settings = {
+  lang: "en",
+  rate: 1,
+  fontScale: 1,
+  caregiver: "Meena",
+  relation: "daughter",
+  rampCabsDisabled: false,
+  handsFree: true,
+  speakReplies: true,
+  boardFirst: false,
+  simpleMode: false,
+  highContrast: false,
+  readableFont: false,
+  reduceMotion: false,
+  underlineLinks: false,
+};
+
+export const EMPTY_MEDICAL: MedicalId = { bloodGroup: "", conditions: "", medicines: "", allergies: "", notes: "" };
+
+const DEFAULT: AppData = {
+  onboarded: false,
+  profile: { name: "", disabilities: [], medical: EMPTY_MEDICAL },
+  settings: DEFAULT_SETTINGS,
+  trips: [],
+  reports: [],
+};
+
+/** Sensible starting preferences for each need. The user can change every one of them. */
+export function settingsFor(d: Disability[], base: Settings): Settings {
+  const has = (x: Disability) => d.includes(x);
+  const s = { ...base, handsFree: true, speakReplies: true, boardFirst: false, simpleMode: false, highContrast: false, readableFont: false, reduceMotion: false, fontScale: 1, rate: 1 };
+  if (has("vision")) Object.assign(s, { fontScale: 1.3, highContrast: true, handsFree: true, speakReplies: true, readableFont: true });
+  if (has("dexterity")) Object.assign(s, { fontScale: Math.max(s.fontScale, 1.15), handsFree: true });
+  if (has("cognitive")) Object.assign(s, { simpleMode: true, rate: 0.8, fontScale: Math.max(s.fontScale, 1.15), readableFont: true, reduceMotion: true });
+  if (has("speech")) Object.assign(s, { boardFirst: true, handsFree: false });
+  if (has("hearing")) Object.assign(s, { handsFree: false, speakReplies: has("vision") });
+  return s;
+}
+
+const KEY = "sahaz.app.v1";
+let data: AppData | null = null;
+const listeners = new Set<() => void>();
+
+function read(): AppData {
+  if (data) return data;
+  try {
+    const raw = localStorage.getItem(KEY);
+    const parsed = raw ? (JSON.parse(raw) as Partial<AppData>) : {};
+    data = {
+      ...DEFAULT,
+      ...parsed,
+      profile: { ...DEFAULT.profile, ...parsed.profile, medical: { ...EMPTY_MEDICAL, ...parsed.profile?.medical } },
+      settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
+      trips: parsed.trips ?? [],
+      reports: parsed.reports ?? [],
+    };
+  } catch {
+    data = DEFAULT;
+  }
+  return data;
+}
+
+function write(next: AppData) {
+  data = next;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    /* storage may be unavailable (private mode); keep in memory */
+  }
+  listeners.forEach((l) => l());
+}
+
+function subscribe(l: () => void) {
+  listeners.add(l);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === KEY) {
+      data = null;
+      l();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(l);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+/** null on the server and before hydration, so pages can show a neutral loading state. */
+export function useApp(): AppData | null {
+  return useSyncExternalStore(subscribe, read, () => null);
+}
+
+export const app = {
+  get: read,
+  updateSettings(patch: Partial<Settings>) {
+    const d = read();
+    write({ ...d, settings: { ...d.settings, ...patch } });
+  },
+  updateProfile(patch: Partial<Profile>) {
+    const d = read();
+    write({ ...d, profile: { ...d.profile, ...patch } });
+  },
+  completeOnboarding(profile: Omit<Profile, "medical">, settings: Settings) {
+    const d = read();
+    write({ ...d, onboarded: true, profile: { ...d.profile, ...profile }, settings });
+  },
+  addTrip(t: Trip) {
+    const d = read();
+    if (d.trips.some((x) => x.id === t.id)) return;
+    write({ ...d, trips: [t, ...d.trips] });
+  },
+  cancelTrip(id: string) {
+    const d = read();
+    write({ ...d, trips: d.trips.map((t) => (t.id === id ? { ...t, status: "cancelled" as const } : t)) });
+  },
+  updateMedical(patch: Partial<MedicalId>) {
+    const d = read();
+    write({ ...d, profile: { ...d.profile, medical: { ...d.profile.medical, ...patch } } });
+  },
+  addReport(r: Report) {
+    const d = read();
+    write({ ...d, reports: [r, ...d.reports] });
+  },
+  reset() {
+    try {
+      localStorage.removeItem(KEY);
+      sessionStorage.clear();
+    } catch {
+      /* ignore */
+    }
+    write(DEFAULT);
+  },
+};
