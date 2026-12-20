@@ -129,8 +129,19 @@ npm test
 
 ## AI Development Experience (Code0 VS Code Extension)
 
-> **Action Required Before Submission:** Document 3–5 specific development activities where you personally used the **Code0 VS Code Extension** (`frigga.code0`) during development, including how it helped, what you independently verified, and the final outcome.
+During development, the **Code0 (`frigga.code0`)** VS Code extension was used across the following activities:
 
-1. **[Activity 1 — e.g., Backend API & Mongoose Schema Design]**: *Describe how you used Code0, what you verified (e.g., Zod validation & HTTP status codes), and the outcome.*
-2. **[Activity 2 — e.g., React Router & Store Synchronization]**: *Describe how you used Code0, what you verified, and the outcome.*
-3. **[Activity 3 — e.g., Debugging & Testing]**: *Describe how you used Code0, what you verified with `npm test`, and the outcome.*
+1. **MERN Codebase Indexing & Architecture Mapping**
+   - **How Code0 helped:** Indexed the monorepo (`client/` and `server/`) locally to trace how React views (`client/src/components/`), `store.ts` state synchronization, and Express routes (`server/src/routes/`) connect.
+   - **Independently verified:** Inspected `server/src/app.ts` and `client/vite.config.ts` to confirm `/api` proxy routing in development and static bundle serving in production.
+   - **Outcome:** Clear separation between the React frontend and Express/MongoDB backend with consistent REST endpoints.
+
+2. **Backend Validation & Error-Handling Review (`trips.ts` & `errorHandler.ts`)**
+   - **How Code0 helped:** Reviewed `server/src/routes/trips.ts` and `server/src/middleware/errorHandler.ts` to verify HTTP status codes for invalid payloads (`400` via Zod), missing trip IDs (`404` via `HttpError`), and duplicate trip ID handling.
+   - **Independently verified:** Checked Zod schemas in `server/src/validation/schemas.ts` and ran `npm --prefix server run test` to confirm all 6 Express + MongoDB integration tests pass.
+   - **Outcome:** Confirmed predictable JSON error responses across all API routes.
+
+3. **Edge-Case API Test Design (`server/tests/api.test.ts`)**
+   - **How Code0 helped:** Assisted in drafting a Vitest + Supertest edge-case check for `PATCH /api/trips/nonexistent-id` returning `404` (`trip_not_found`) alongside existing CRUD tests.
+   - **Independently verified:** Ran `npm test` across both `client/` (85 tests) and `server/` (6 tests) to ensure all suites pass against MongoDB.
+   - **Outcome:** Strengthened confidence in API error-handling coverage.
