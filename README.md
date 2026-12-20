@@ -115,7 +115,23 @@ In production (`NODE_ENV=production`), Express serves both the `/api/*` endpoint
 npm test
 ```
 - **Client (`client/src/tests/core.test.ts`)**: 85 tests covering accessibility business rules, 8-language command words, keyword parser, state machine, and acceptance flows.
-- **Server (`server/tests/api.test.ts`)**: 6 integration tests verifying MongoDB persistence, Zod validation, CRUD operations, and `/api/extract` fallback behavior.
+- **Server (`server/tests/api.test.ts`)**: 7 integration tests verifying MongoDB persistence, Zod validation, CRUD operations, 404 error handling, and `/api/extract` fallback behavior.
+
+---
+
+## Screenshots
+
+| Landing Page | Adaptive Accessibility Modes |
+| :---: | :---: |
+| ![Landing Page](docs/screenshots/landing.jpg) | ![Accessibility Modes](docs/screenshots/accessibility-modes.jpg) |
+
+| Onboarding (8 Indian Languages) | Onboarding (Needs Selection) |
+| :---: | :---: |
+| ![Onboarding Language](docs/screenshots/onboarding-language.jpg) | ![Onboarding Needs](docs/screenshots/onboarding-needs.jpg) |
+
+| Home Dashboard (High-Contrast Mode) |
+| :---: |
+| ![Home Dashboard](docs/screenshots/home-dashboard.jpg) |
 
 ---
 
@@ -141,7 +157,9 @@ During development, the **Code0 (`frigga.code0`)** VS Code extension was used ac
    - **Independently verified:** Checked Zod schemas in `server/src/validation/schemas.ts` and ran `npm --prefix server run test` to confirm all 6 Express + MongoDB integration tests pass.
    - **Outcome:** Confirmed predictable JSON error responses across all API routes.
 
-3. **Edge-Case API Test Design (`server/tests/api.test.ts`)**
-   - **How Code0 helped:** Assisted in drafting a Vitest + Supertest edge-case check for `PATCH /api/trips/nonexistent-id` returning `404` (`trip_not_found`) alongside existing CRUD tests.
-   - **Independently verified:** Ran `npm test` across both `client/` (85 tests) and `server/` (6 tests) to ensure all suites pass against MongoDB.
-   - **Outcome:** Strengthened confidence in API error-handling coverage.
+3. **Edge-Case API Test Generation (`server/tests/api.test.ts`)**
+   - **How Code0 helped:** Generated a Vitest + Supertest edge-case test checking that `PATCH /api/trips/nonexistent-id` returns `404` (`trip_not_found`).
+   - **Independently verified:** Integrated the test into `server/tests/api.test.ts` and ran `npm test` across both `client/` (85 tests) and `server/` (7 tests) to confirm all suites pass against MongoDB.
+   - **Outcome:** Strengthened API error-handling coverage and verified `tsc` build succeeds cleanly.
+
+![CodeZero VS Code Extension in Action](docs/screenshots/code0-usage.jpg)

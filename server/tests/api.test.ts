@@ -66,6 +66,17 @@ describe("Sahaz Express + MongoDB API", () => {
     expect(cancelled.body.status).toBe("cancelled");
   });
 
+  it("PATCH /api/trips/nonexistent-id returns 404 (trip_not_found)", async () => {
+    const response = await request(app)
+      .patch("/api/trips/nonexistent-id")
+      .send({ status: "cancelled" });
+    expect(response.status).toBe(404);
+    expect(response.body).toMatchObject({
+      error: "trip_not_found",
+      message: expect.stringContaining("Trip nonexistent-id not found"),
+    });
+  });
+
   it("POST/GET /api/reports validates input and stores barrier reports", async () => {
     const invalid = await request(app)
       .post("/api/reports")

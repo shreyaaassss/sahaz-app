@@ -12,25 +12,29 @@ import { SiteShell, useSiteLang } from "./SiteShell";
 function PhonePreview({ lang }: { lang: keyof typeof DICTS }) {
   const d = DICTS[lang];
   return (
-    <div aria-hidden="true" className="mx-auto w-full max-w-sm rounded-[2.5rem] border-8 border-ink bg-paper p-4 shadow-2xl">
-      <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted">
-        <Mic className="h-4 w-4 text-brand" /> {d.ui.statusListening}
-        <span className="bars ml-1 text-brand"><span /><span /><span /></span>
-      </div>
-      <div className="rounded-3xl bg-brand p-4 text-white">
-        <p className="text-xs font-semibold uppercase tracking-wide text-white/80">{d.ui.sahaz}</p>
-        <p className="text-lg font-bold leading-snug">
-          {d.say.readback({ wheelchair: true, day: "tomorrow", assist: true }, { caregiver: "", relation: "" })} {d.say["ask.destination"]({}, { caregiver: "", relation: "" })}
-        </p>
-      </div>
-      <div className="mt-3 grid gap-2">
-        {["Ruby Hall Clinic", "Jehangir Hospital"].map((h) => (
-          <div key={h} className="rounded-2xl border-2 border-line bg-card px-4 py-3 font-semibold">{h}</div>
-        ))}
-      </div>
-      <div className="mt-4 flex items-center justify-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white shadow-lg">
-          <Mic className="h-8 w-8" />
+    <div aria-hidden="true" className="relative mx-auto w-full max-w-sm">
+      <div className="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] bg-gradient-to-br from-brand-soft via-accent-soft/50 to-transparent blur-2xl" />
+      <div className="rounded-[2.75rem] border-[6px] border-ink/90 bg-paper p-5 shadow-[0_24px_60px_-15px_rgba(14,79,74,0.22)] ring-1 ring-black/5">
+        <div className="mx-auto mb-4 h-1.5 w-14 rounded-full bg-line" />
+        <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted">
+          <Mic className="h-4 w-4 text-brand" /> {d.ui.statusListening}
+          <span className="bars ml-1 text-brand"><span /><span /><span /></span>
+        </div>
+        <div className="rounded-3xl bg-brand p-4 text-white shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-white/80">{d.ui.sahaz}</p>
+          <p className="mt-1 text-lg font-bold leading-snug">
+            {d.say.readback({ wheelchair: true, day: "tomorrow", assist: true }, { caregiver: "", relation: "" })} {d.say["ask.destination"]({}, { caregiver: "", relation: "" })}
+          </p>
+        </div>
+        <div className="mt-3 grid gap-2">
+          {["Ruby Hall Clinic", "Jehangir Hospital"].map((h) => (
+            <div key={h} className="rounded-2xl border-2 border-line bg-card px-4 py-3 font-semibold shadow-2xs">{h}</div>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center justify-center">
+          <div className="mic-live flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white shadow-lg">
+            <Mic className="h-8 w-8" />
+          </div>
         </div>
       </div>
     </div>
@@ -88,7 +92,7 @@ export function Landing() {
             {DISABILITIES.map((d) => {
               const Icon = DISABILITY_ICON[d];
               return (
-                <li key={d} className="rounded-3xl border-2 border-line bg-paper p-5">
+                <li key={d} className="rounded-3xl border-2 border-line bg-paper p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-md">
                   <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
                     <Icon className="h-6 w-6" />
                   </span>
@@ -105,7 +109,7 @@ export function Landing() {
         <h2 id="how-h" className="text-3xl font-extrabold tracking-tight">{t(lang, "howItWorks")}</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {(["how1", "how2", "how3"] as const).map((k, i) => (
-            <li key={k} className="rounded-3xl border-2 border-line bg-card p-6">
+            <li key={k} className="rounded-3xl border-2 border-line bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-md">
               <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-lg font-extrabold text-ink">{i + 1}</span>
               <p className="mt-4 text-lg font-semibold">{t(lang, k)}</p>
             </li>
